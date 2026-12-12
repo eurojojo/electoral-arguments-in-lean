@@ -10,11 +10,11 @@ In the *game of elections*, electoral rules turn votes into seats. The Herfindah
 
 ## The papers and their claims
 
-| Paper | Formal check | Evidence and scope |
-| --- | --- | --- |
-| [Lansingerland election night, 2026](papers/lansingerland-2026.md) | Forecast error as returns arrive, a conditional distance bound, and concentration in the model municipality | Published reporting-order comparisons, with explicit assumptions for the simplified forecast |
-| [Dutch referendum on the EU–Ukraine Association Agreement, 2018 paper](papers/referendum-2018.md) | Table 8 arithmetic, the effect of rounding, and limits on what area totals identify | Published area totals and rounded rates for the 2016 referendum |
-| [Rotterdam's electoral potential, 2015](papers/rotterdam-2015.md) | The neighbourhood formula, inferred overlap, and the conditional seat ranges | Published scenario figures and the official 2018 results |
+| Paper | Published result | What Lean establishes | What remains open |
+| --- | --- | --- | --- |
+| [Lansingerland election night, 2026](papers/lansingerland-2026.md) | The running total was closer to the final result after six stations. The historical-geography forecast was closer after twelve and sixteen. | Lean decomposes forecast error and gives conditions under which a simplified forecast improves on the running total. | How much of the forecasting gain would carry over to another municipality? |
+| [Dutch referendum on the EU–Ukraine Association Agreement, 2018 paper](papers/referendum-2018.md) | Table 8 reports one excess no vote per 6.7 recorded addresses against a benchmark of one per 15. | The published rounded rates put the ratio strictly between six and seven addresses per excess no vote. | How much of the contrast came from canvassing, and how much from the mix of voters in the two groups of areas? |
+| [Rotterdam's electoral potential, 2015](papers/rotterdam-2015.md) | The scenario gave Leefbaar 10–12 seats and the PVV 4–6. In 2018 they won 11 and one respectively. | Lean checks the rounding to 16 combined seats under the scenario assumptions and shows when the implied overlap fits the earlier counts. | How much of the parties' potential could they realise in the municipal contest? |
 
 Each paper page links the original publication and the relevant Lean declarations. It documents what the check establishes and what a revision could clarify. [Joost Smits's research and publications](https://www.joostsmits.nl/academia/research.html)
 
@@ -27,4 +27,4 @@ lake --fail-level=warning build
 lake env lean -DwarningAsError=true -t 0 Verify.lean
 ```
 
-[Verify.lean](Verify.lean) checks the axioms reported by Lean for the named theorems.
+[Verify.lean](Verify.lean) checks the axioms reported by Lean for the named theorems. For the empirical comparisons, the paper pages point to the published tables, figures and election results.

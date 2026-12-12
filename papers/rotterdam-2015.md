@@ -14,7 +14,7 @@ At factor one and a positive denominator, the neighbourhood estimate is $v = 2x 
 | The historical seat adjustment yields a scenario ceiling of 16. | `ceiling_from_rounded_figures` | Carrying forward the historical difference between 14 seats and the 12.4 proportional estimate gives 16 after rounding the joint 14.4 estimate, even allowing for rounding of both published decimals. |
 | The individual bands follow under explicit conditions. | `seat_ranges` | With at least 10 and 4 seats respectively and at most 16 combined, Leefbaar can have 10–12 and the PVV 4–6. |
 
-The individual minima and the carry-over of the historical seat advantage are additional inputs to the scenario. [Rotterdam proofs](../ElectoralArguments/Rotterdam2015.lean)
+The paper reports 14.4 proportional seats for both parties combined. The seat calculation in Lean starts with that published figure and checks the move to 16 after carrying over Leefbaar's historical remainder-seat advantage. Reproducing 14.4 itself requires the neighbourhood inputs used to calculate it. The individual minima of 10 and 4 are further inputs to the seat ranges. [Rotterdam proofs](../ElectoralArguments/Rotterdam2015.lean)
 
 ## What happened in 2018
 

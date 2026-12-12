@@ -8,19 +8,21 @@ In Lansingerland's 2026 municipal election, the first returns came from a subset
 2. **Other orders within Lansingerland.** H4 keeps the station results and the final total fixed and changes the reporting order. The spread across orders shows how much information can differ at the same stage of counting.
 3. **A model municipality.** Section 8 uses 100 stations and varies geographical stability, the distribution of support across parties, and municipality-wide shifts.
 
-These are results of the published experiment and simulations. The formal checks below use the published model structure, the H6 allocations and a worked example with stated inputs. [Smits 2026, sections 7–8](https://www.researchgate.net/publication/408993287_On_the_Neighbourhood_Effect_and_the_Geographical_Origin_of_Votes_as_Predictive_Information)
+The live forecast uses historical expectations at each station. As returns arrive, the observed deviations from those expectations update the forecast for the stations still to report. The paper evaluates that approach against the final result using Jensen–Shannon distance, total variation distance and maximum decimal-seat error. [Smits 2026, sections 7–8](https://www.researchgate.net/publication/408993287_On_the_Neighbourhood_Effect_and_the_Geographical_Origin_of_Votes_as_Predictive_Information)
 
 ## What the proof adds
 
 | Claim | Lean declaration | Consequence |
 | --- | --- | --- |
 | The municipal forecast error can be decomposed. | `forecast_error_decomposition` | Share error is confined to unreported stations, while the weight term captures the difference between projected and actual vote volumes. |
-| A common swing can improve on the running total under a quantitative condition. | `swing_forecast_error`, `swing_error_bound`, `swing_beats_running_total` | For the fixed-weight model, error is the unreported share times the gap in average swing. With a fixed bound on that gap the error ceiling falls as votes arrive. The realised error depends on the stations that report. |
-| Perfect historical rank and linear fit can coexist with an early error. | `perfect_fit_forecast_example` | For three equal-weight stations a forecast updates from 55 to 47.5 to 40 per cent. The final result is 40 per cent. The example uses the reported swing at each step. |
-| A convex distance-weighted swing estimate has a conditional error bound. | `distance_weighted_swing_bound` | Its error is bounded by the weighted distance term plus a residual margin. The margin can matter even for two stations at the same location. |
+| A common swing can improve on the running total under a quantitative condition. | `swing_forecast_error`, `swing_error_bound`, `swing_beats_running_total` | With fixed vote weights, the signed error equals the fraction of total vote weight still to report times the difference in mean swing between reported and unreported stations. With a fixed bound on that difference, the error ceiling falls as vote weight is reported. The actual error depends on which stations have reported. |
+| Perfect historical rank and linear fit can coexist with an early error. | `perfect_fit_forecast_example` | Take three equally weighted stations with historical shares of 20, 40 and 60 per cent and current shares of 35, 40 and 45 per cent. As they report in that order, the forecast updates from 55 to 47.5 to the final result of 40 per cent. |
+| An additional model weights swing estimates by proximity. | `distance_weighted_swing_bound` | If the difference in swing from the target is bounded by a distance term plus a residual margin, the weighted estimate inherits that bound. The margin can matter even at zero distance. |
 | Geographical persistence can constrain changes in relations between parties. | `profile_distance_from_correlation`, `change_in_network_relation`, `network_sign_preserved` | Within-party persistence bounds movement of normalised profiles. Their movements bound the change in each between-party correlation. |
 
 [Forecast](../ElectoralArguments/Forecast.lean) · [Neighbourhood](../ElectoralArguments/Neighbourhood.lean) · [Geography](../ElectoralArguments/Geography.lean)
+
+The election-night comparison in the paper tests whether the historical geography of votes improves the live forecast. Establishing that swings vary with distance, or that proximity causes voters to influence each other, requires separate evidence. [Smits 2026, section 7](https://www.researchgate.net/publication/408993287_On_the_Neighbourhood_Effect_and_the_Geographical_Origin_of_Votes_as_Predictive_Information)
 
 ## Concentration and H6
 
@@ -44,4 +46,4 @@ The first two scenarios have the same number of parties but differ in concentrat
 
 ## What a revision could clarify
 
-Report both indices alongside the three allocations and specify whether a concentration measure uses votes or seats. This makes the fixed-party-count comparison visible. When discussing improvement during the count, distinguish the falling ceiling in the simplified model from the realised errors and their spread across reporting orders. The formal condition for beating the running total requires a swing-gap bound and sufficient historical contrast. Its applicability on a particular election night depends on how well those quantities can be estimated before the remaining stations report.
+Report both indices alongside the three allocations and specify whether a concentration measure uses votes or seats. This makes the fixed-party-count comparison visible. When discussing improvement during the count, distinguish the falling ceiling in the simplified model from the realised errors and their spread across reporting orders. The guarantee for the simplified forecast applies when votes remain unreported and the difference in historical shares between the two groups exceeds twice the assumed bound on their difference in mean swing. Using the guarantee on election night requires a defensible swing bound before the remaining stations report.
