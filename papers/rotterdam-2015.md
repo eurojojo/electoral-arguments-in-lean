@@ -14,6 +14,12 @@ There is a reason to take that turn in the curve seriously. Read the estimate as
 
 The upper limit of **16 seats** is a separate calculation. The published neighbourhood aggregation gives **14.4 proportional seats**. Lean takes that figure as an input and checks that adding the historical remainder-seat advantage, **14 minus 12.4**, rounds to 16 even allowing for the rounding of the two published decimals. The lower bounds of 10 and 4 for the two parties are further inputs to the seat ranges. Reproducing the 14.4 figure itself requires the neighbourhood inputs used to calculate it. [Smits 2015, section 4](https://www.researchgate.net/publication/324201824_Aantrekkingskracht_van_PVV_en_Leefbaar_in_Rotterdam_-_Onderbouwing_bij_artikel_Vers_Beton) · [Seat calculation in Lean](../ElectoralArguments/Rotterdam2015.lean)
 
+## Proof assumptions and axioms
+
+The proofs about the neighbourhood formula, overlap, peak and seat ranges use only the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`, including dependencies from the library. They introduce no additional axioms about voters or the allocation of seats. [Axiom checks](../Verify.lean)
+
+The peak is a consequence of the published formula at factor one. The seat calculation additionally takes the published estimate of 14.4 proportional seats and carries over Leefbaar's historical remainder-seat advantage. The two party ranges use explicit lower bounds of 10 and 4 seats. These are assumptions of the scenario whose consequences Lean checks. [Rotterdam proofs](../ElectoralArguments/Rotterdam2015.lean)
+
 ## What a revision could clarify
 
 Show the curve alongside the maps. A reader can then see where the model gives the greatest gain, where it stays within the bounds of a possible voter overlap, and where an extension or a different modelling choice is needed. The citywide seat scenario can then state separately what the neighbourhood calculation contributes and what is assumed about converting that potential into seats.

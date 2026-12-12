@@ -2,6 +2,14 @@
 
 A party can lose votes and still be strongest in the same neighbourhoods. That observation starts Joost Smits's research into electoral geography. A map shows where a party draws support. A regression asks whether that pattern persists across elections. Ordering polling stations by one party's support and reading other parties along the same ordering reveals shared and opposing strongholds. The logical mechanism brings those relationships into a force-directed network. [Smits 2022, section VI and figure 7](https://www.researchgate.net/publication/362177287_On_the_History_and_Future_of_the_Theory_of_Social_Cleavages)
 
+## Why Lean?
+
+Lean is a language for stating and proving mathematical claims. Its kernel checks that a formal proof establishes the exact statement written in Lean. In electoral research, this lets us make a step in the reasoning inspectable. For instance, we can ask exactly when a simplified geographical forecast is closer to the result than the running total. [Lean Language Reference](https://lean-lang.org/doc/reference/latest/)
+
+The force of a proof comes from its statement and its premises. A kernel check can establish a calculation from stated inputs or a conclusion from a model assumption. Whether the statement captures the paper's argument, the inputs match the recorded votes, or the assumption holds in an election calls for separate scrutiny. [Validating a Lean proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
+
+## From maps to electoral patterns
+
 The level of comparison matters. A within-party analysis tracks one party's geography over time. A between-party comparison asks which parties are strong in the same places. A within-case reporting-order experiment holds the electorate and its result fixed and changes which stations report first. These comparisons help explain how a neighbourhood effect can matter for forecasting even when individual choices remain unknown. [Smits 2022, section VI](https://www.researchgate.net/publication/362177287_On_the_History_and_Future_of_the_Theory_of_Social_Cleavages) · [Smits 2026, sections 7–8](https://www.researchgate.net/publication/408993287_On_the_Neighbourhood_Effect_and_the_Geographical_Origin_of_Votes_as_Predictive_Information)
 
 This is also a question about frozen cleavages. Which patterns can persist as voters change their choices and parties compete for support? Smits (2022, section VII) treats an election as a snapshot of a dynamic system and uses the Lorenz attractor to explore how persistent structure could coexist with irregular trajectories. The Lean model states a return rule explicitly and shows why a trajectory observed at its reference point tells us little about what would happen after a disturbance. [Smits 2022, section VII](https://www.researchgate.net/publication/362177287_On_the_History_and_Future_of_the_Theory_of_Social_Cleavages) · [Dynamics in Lean](ElectoralArguments/Dynamics.lean)
@@ -27,4 +35,6 @@ lake --fail-level=warning build
 lake env lean -DwarningAsError=true -t 0 Verify.lean
 ```
 
-[Verify.lean](Verify.lean) checks the axioms reported by Lean for the named theorems. For the empirical comparisons, the paper pages point to the published tables, figures and election results.
+[Verify.lean](Verify.lean) uses `#print axioms` to check the axiom dependencies of each theorem, including dependencies inherited from the lemmas it uses. The reports for this repository list only Lean's standard axioms or no axioms. The standard axioms appearing here are `propext` for identifying logically equivalent propositions, `Classical.choice` for choosing an element whose existence has been established and `Quot.sound` for equating related representatives in a quotient. The report also exposes admitted proofs through `sorryAx`. None of the checked theorems reports it. [Lean on axioms and computation](https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/) · [Validating a Lean proof](https://lean-lang.org/doc/reference/latest/ValidatingProofs/)
+
+The paper notes give the dependencies of the proofs as written and the empirical or modelling premises that still need to be justified. A theorem can have explicit hypotheses even when its axiom report is empty. [Lansingerland](papers/lansingerland-2026.md#proof-assumptions-and-axioms) · [Referendum](papers/referendum-2018.md#proof-assumptions-and-axioms) · [Rotterdam](papers/rotterdam-2015.md#proof-assumptions-and-axioms)

@@ -14,6 +14,12 @@ Were they the same voters?
 
 Even a positive campaign effect on the no vote can come from different histories. One person could switch from yes to no, or they could stay home while somebody who would have stayed home votes no. Lean constructs both histories with identical totals for yes, no, blank, invalid and abstention. The distinction matters for voter loyalty. An area comparison can tell us where the campaign and a higher no-vote rate occurred together. An account of who changed their choice requires evidence about individual choices. [Individual histories in Lean](../ElectoralArguments/Referendum2018.lean)
 
+## Proof assumptions and axioms
+
+The finite checks of the turnout figures and of the two alternative ratios in Table 8 have empty axiom reports. The turnout identity, the two statements about individual histories and the conditional 1.5-point bound use `propext` and `Quot.sound`. The general six-to-seven address bound and the decomposition of the gap into selection and a campaign effect also depend on `Classical.choice`. The proofs introduce no additional axioms about voter behaviour. [Axiom checks](../Verify.lean)
+
+The benchmark theorem assumes that without the campaign, the no-vote rate in the canvassed areas would have been at most 1.5 percentage points above the reference rate. Judging whether that hypothesis is plausible calls for evidence beyond the observed Table 8 comparison. [Referendum proofs](../ElectoralArguments/Referendum2018.lean)
+
 ## What a revision could clarify
 
 Give the unrounded no-vote counts beside the displayed rates. State how large a difference in the two groups' voting propensities would alter the benchmark comparison. That keeps the original geographic observation visible and gives a later study a specific assumption to investigate.

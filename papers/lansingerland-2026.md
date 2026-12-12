@@ -36,6 +36,12 @@ The table uses seat shares for the three published H6 allocations, each of 39 se
 
 The first two scenarios have the same number of parties but differ in concentration. A positive transfer of share from a smaller party to a larger one raises HH and lowers the Laakso Index. The three simulations provide limited evidence for an additional concentration effect on forecasting. Lean establishes the ordering of the allocations by concentration. The simulated errors supply evidence about forecast performance. [Smits 2026, H6 and figures 11–13](https://www.researchgate.net/publication/408993287_On_the_Neighbourhood_Effect_and_the_Geographical_Origin_of_Votes_as_Predictive_Information) · [Concentration in Lean](../ElectoralArguments/Concentration.lean)
 
+## Proof assumptions and axioms
+
+The forecast, geography, distance-weighting and concentration proofs use only the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`, including dependencies from the library. They introduce no additional axioms about voting or forecasting. [Axiom checks](../Verify.lean)
+
+The exact comparison between the two forecasts assumes fixed vote weights and a common-swing correction. The slope of one half is the dividing line under a common affine fit with different historical means for the reported and unreported stations. The distance-bound result takes a relationship between swing differences and distance as a premise. The forecasts' performance in Lansingerland comes from the paper's comparison with the actual results. [Forecast proof](../ElectoralArguments/Forecast.lean) · [Smits 2026, section 7](https://www.researchgate.net/publication/408993287_On_the_Neighbourhood_Effect_and_the_Geographical_Origin_of_Votes_as_Predictive_Information)
+
 ## What a revision could clarify
 
 Report both indices alongside the three allocations and specify whether a concentration measure uses votes or seats. This makes the fixed-party-count comparison visible. Report the fitted slope alongside the geographical fit. A high correlation can coexist with a much flatter pattern, and the slope changes what a common-swing correction buys. A forecast evaluated over different reporting orders can then show how often the historical gap and swing gap reinforce one another or offset one another.
