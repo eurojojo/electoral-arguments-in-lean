@@ -179,4 +179,50 @@ theorem table8_benchmark_with_bounded_selection (no2 no0 untreated : Nat)
   unfold rounds_to_tenth at row2 row0
   omega
 
+/-- The no-vote rate without canvassing is at most `limit` hundredths of
+a percentage point above the reference rate. -/
+def table8_selection_at_most (limit no0 untreated : Nat) : Prop :=
+  10000 * untreated * 12778218 ≤
+    10000 * no0 * 114676 + limit * 114676 * 12778218
+
+/-- Each pair of observed counts compatible with Table 8 admits both
+scenarios. The same counts are used throughout. The counterfactual rates
+exceed the reference rate by at most two percentage points. -/
+theorem table8_two_campaign_scenarios {no2 no0 : Nat}
+    (observed : matches_table8 no2 no0 67) :
+    (∃ untreated, no0 * 114676 ≤ untreated * 12778218 ∧
+      table8_selection_at_most 200 no0 untreated ∧ no2 - untreated = 2000 ∧
+      21799 < 15 * (no2 - untreated) ∧ rounds_to_tenth 21799 (no2 - untreated) 109) ∧
+    (∃ untreated, no0 * 114676 ≤ untreated * 12778218 ∧
+      table8_selection_at_most 200 no0 untreated ∧ no2 - untreated = 1300 ∧
+      15 * (no2 - untreated) ≤ 21799 ∧ rounds_to_tenth 21799 (no2 - untreated) 168) := by
+  obtain ⟨_, _, row2, row0, _⟩ := observed
+  dsimp [rounds_to_tenth] at row2 row0
+  refine ⟨⟨no2 - 2000, ?_⟩, ⟨no2 - 1300, ?_⟩⟩
+  all_goals simp only [table8_selection_at_most, rounds_to_tenth]
+  all_goals omega
+
+/-- Using the published ratio as well as the rounded rates, a selection
+difference of at most 1.54 percentage points still guarantees the benchmark. -/
+theorem table8_benchmark_at_154 {no2 no0 untreated : Nat}
+    (observed : matches_table8 no2 no0 67)
+    (selection : table8_selection_at_most 154 no0 untreated) :
+    21799 < 15 * (no2 - untreated) := by
+  obtain ⟨_, _, _, _, ratio⟩ := observed
+  dsimp [rounds_to_tenth] at ratio
+  unfold table8_selection_at_most at selection
+  omega
+
+/-- A hypothetical pair of observed counts compatible with the printed
+figures for which a 1.55-point cap allows the benchmark to be missed. -/
+theorem table8_benchmark_can_fail_at_155 :
+    let no2 := 25407
+    let no0 := 2471216
+    let untreated := 23954
+    matches_table8 no2 no0 67 ∧ no0 * 114676 ≤ untreated * 12778218 ∧
+    table8_selection_at_most 155 no0 untreated ∧ no2 - untreated = 1453 ∧
+    15 * (no2 - untreated) ≤ 21799 := by
+  dsimp [matches_table8, rounds_to_tenth, table8_selection_at_most]
+  decide
+
 end ElectoralArguments.Referendum2018

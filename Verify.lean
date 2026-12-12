@@ -157,6 +157,18 @@ Each check compares Lean's axiom report with the expected dependencies.
 #guard_msgs (whitespace := lax) in
 #print axioms ElectoralArguments.Referendum2018.table8_benchmark_with_bounded_selection
 
+/-- info: 'ElectoralArguments.Referendum2018.table8_two_campaign_scenarios' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ElectoralArguments.Referendum2018.table8_two_campaign_scenarios
+
+/-- info: 'ElectoralArguments.Referendum2018.table8_benchmark_at_154' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ElectoralArguments.Referendum2018.table8_benchmark_at_154
+
+/-- info: 'ElectoralArguments.Referendum2018.table8_benchmark_can_fail_at_155' does not depend on any axioms -/
+#guard_msgs (whitespace := lax) in
+#print axioms ElectoralArguments.Referendum2018.table8_benchmark_can_fail_at_155
+
 /-- info: 'ElectoralArguments.Rotterdam2015.change_from_leefbaar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ElectoralArguments.Rotterdam2015.change_from_leefbaar

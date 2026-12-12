@@ -10,15 +10,19 @@ The published percentages are rounded. Lean checks that the two reported turnout
 
 But how different could the groups have been to begin with? Suppose the canvassed areas would have had a higher no-vote rate anyway. The useful question is how much higher that rate could have been while the comparison still cleared the benchmark. The published percentages imply an observed gap of more than 2.8 percentage points. At one vote per 15 addresses, the benchmark corresponds to about 1.27 percentage points of the people called to vote in the canvassed group. **If the no-vote rate in that group without canvassing would have been at most 1.5 percentage points above the reference rate, the remaining difference still clears the benchmark.** The proof uses the published counts and rounding bounds. The table supplies no direct observation of the same area's no-vote rate without canvassing, so the 1.5-point premise would need independent support. [Selection bound in Lean](../ElectoralArguments/Referendum2018.lean)
 
+Hold the observed counts fixed at any pair that fits the printed percentages and the reported 6.7. A counterfactual with 2,000 fewer no votes gives **10.9 addresses per additional no vote**. With 1,300 fewer, the figure is **16.8**. In both scenarios, the no-vote rate without canvassing is at most two percentage points above the reference rate. The same observations are compatible with beating or missing the benchmark. [Two scenarios in Lean](../ElectoralArguments/Referendum2018.lean)
+
+Using the reported 6.7 as well as the percentages sharpens the guarantee. The benchmark still holds if the no-vote rate without canvassing was at most **1.54 percentage points** above the reference rate. At **1.55 percentage points**, a compatible scenario can miss it. With 21,799 addresses, beating one per 15 requires at least 1,454 additional no votes. In the counterexample there are 1,453. [Sharper bounds in Lean](../ElectoralArguments/Referendum2018.lean)
+
 Were they the same voters?
 
 Even a positive campaign effect on the no vote can come from different histories. One person could switch from yes to no, or they could stay home while somebody who would have stayed home votes no. Lean constructs both histories with identical totals for yes, no, blank, invalid and abstention. The distinction matters for voter loyalty. An area comparison can tell us where the campaign and a higher no-vote rate occurred together. An account of who changed their choice requires evidence about individual choices. [Individual histories in Lean](../ElectoralArguments/Referendum2018.lean)
 
 ## Proof assumptions and axioms
 
-The finite checks of the turnout figures and of the two alternative ratios in Table 8 have empty axiom reports. The turnout identity, the two statements about individual histories and the conditional 1.5-point bound use `propext` and `Quot.sound`. The general six-to-seven address bound and the decomposition of the gap into selection and a campaign effect also depend on `Classical.choice`. The proofs introduce no additional axioms about voter behaviour. [Axiom checks](../Verify.lean)
+The finite checks of turnout, the alternative ratios and the 1.55-point counterexample report no axioms. The turnout identity, the two statements about individual histories and the guarantees at 1.5 and 1.54 points use `propext` and `Quot.sound`. The six-to-seven address bound, the decomposition into selection and campaign effect, and the two-scenario theorem also use `Classical.choice`. [Axiom checks](../Verify.lean)
 
-The benchmark theorem assumes that without the campaign, the no-vote rate in the canvassed areas would have been at most 1.5 percentage points above the reference rate. Judging whether that hypothesis is plausible calls for evidence beyond the observed Table 8 comparison. [Referendum proofs](../ElectoralArguments/Referendum2018.lean)
+Applying either guarantee requires evidence that the no-vote rate in the canvassed areas without the campaign would have been within the stated bound. Table 8 gives the rate under the conditions that actually prevailed. [Referendum proofs](../ElectoralArguments/Referendum2018.lean)
 
 ## What a revision could clarify
 
