@@ -10,13 +10,13 @@ In the *game of elections*, electoral rules turn votes into seats. The Herfindah
 
 ## The papers and their claims
 
-| Paper | Published result | What Lean establishes | What remains open |
-| --- | --- | --- | --- |
-| [Lansingerland election night, 2026](papers/lansingerland-2026.md) | The running total was closer to the final result after six stations. The historical-geography forecast was closer after twelve and sixteen. | Lean decomposes forecast error and gives conditions under which a simplified forecast improves on the running total. | How much of the forecasting gain would carry over to another municipality? |
-| [Dutch referendum on the EU–Ukraine Association Agreement, 2018 paper](papers/referendum-2018.md) | Table 8 reports one excess no vote per 6.7 recorded addresses against a benchmark of one per 15. | The published rounded rates put the ratio strictly between six and seven addresses per excess no vote. | How much of the contrast came from canvassing, and how much from the mix of voters in the two groups of areas? |
-| [Rotterdam's electoral potential, 2015](papers/rotterdam-2015.md) | The scenario gave Leefbaar 10–12 seats and the PVV 4–6. In 2018 they won 11 and one respectively. | Lean checks the rounding to 16 combined seats under the scenario assumptions and shows when the implied overlap fits the earlier counts. | How much of the parties' potential could they realise in the municipal contest? |
+Two of the papers start by asking what an observed count should be compared with. On election night in Lansingerland the comparison is with what those particular stations usually deliver. In the referendum it is with the no-vote rate in the reference areas, applied to the number of people called to vote in the canvassed areas. The remaining Lansingerland votes eventually arrive and let us check the forecast. At the referendum we observe the canvassed areas once, under the conditions that actually prevailed. To assess a campaign effect we still need an expectation for those areas without the campaign.
 
-Each paper page links the original publication and the relevant Lean declarations. It documents what the check establishes and what a revision could clarify. [Joost Smits's research and publications](https://www.joostsmits.nl/academia/research.html)
+- **Lansingerland, 2026.** The ordinary count was closer after six stations. The historical-geography forecast was closer after twelve and sixteen. The proof gives the exact condition under which a common swing improves the simplified forecast and explains how an unchanged ordering of strongholds can still lead to overcorrection. [Election night](papers/lansingerland-2026.md#what-the-proof-adds)
+- **The EU–Ukraine referendum, 2018 paper.** The aggregate comparison gives 6.7 recorded addresses per excess no vote against a benchmark of 15. The proof asks how much of the difference could be due to the choice of areas while that benchmark would still be cleared. [The referendum](papers/referendum-2018.md#what-the-proof-adds)
+- **Rotterdam, 2015.** The question was what two parties could draw on together if they appeared on the same municipal ballot. The proof locates the peak of that potential in the formula and shows when an interpretation in terms of overlapping voters becomes untenable. Leefbaar's eventual 11 seats fell within its range, while the PVV's one seat fell below its range. [Electoral potential in Rotterdam](papers/rotterdam-2015.md#what-the-proof-adds)
+
+For Smits's wider work, see his [research and publications](https://www.joostsmits.nl/academia/research.html).
 
 ## Verify the proofs
 

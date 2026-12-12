@@ -57,6 +57,16 @@ Each check compares Lean's axiom report with the expected dependencies.
 #guard_msgs (whitespace := lax) in
 #print axioms ElectoralArguments.Forecast.swing_beats_running_total
 
+/-- info: 'ElectoralArguments.Forecast.swing_improvement_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ElectoralArguments.Forecast.swing_improvement_iff
+
+/-- info: 'ElectoralArguments.Forecast.swing_improvement_under_affine_fit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ElectoralArguments.Forecast.swing_improvement_under_affine_fit
+
 /-- info: 'ElectoralArguments.Forecast.weighted_swing_in_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ElectoralArguments.Forecast.weighted_swing_in_range
@@ -143,6 +153,10 @@ Each check compares Lean's axiom report with the expected dependencies.
 #guard_msgs (whitespace := lax) in
 #print axioms ElectoralArguments.Referendum2018.table8_ratio_between_six_and_seven
 
+/-- info: 'ElectoralArguments.Referendum2018.table8_benchmark_with_bounded_selection' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ElectoralArguments.Referendum2018.table8_benchmark_with_bounded_selection
+
 /-- info: 'ElectoralArguments.Rotterdam2015.change_from_leefbaar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ElectoralArguments.Rotterdam2015.change_from_leefbaar
@@ -158,6 +172,14 @@ Each check compares Lean's axiom report with the expected dependencies.
 /-- info: 'ElectoralArguments.Rotterdam2015.estimate_without_leefbaar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ElectoralArguments.Rotterdam2015.estimate_without_leefbaar
+
+/-- info: 'ElectoralArguments.Rotterdam2015.neighbourhood_peak_gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ElectoralArguments.Rotterdam2015.neighbourhood_peak_gap
+
+/-- info: 'ElectoralArguments.Rotterdam2015.neighbourhood_peak' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ElectoralArguments.Rotterdam2015.neighbourhood_peak
 
 /-- info: 'ElectoralArguments.Rotterdam2015.ceiling_from_rounded_figures' depends on axioms: [propext,
  Classical.choice,

@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Data.Real.Archimedean
+import Mathlib.Data.Real.Sqrt
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -48,6 +49,43 @@ theorem estimate_without_leefbaar {y : ℝ} (hy : 0 < y) :
   unfold neighbourhoodEstimate
   simp only [mul_zero, zero_pow (by decide : 2 ≠ 0), zero_add, zero_sub]
   rw [pow_two, mul_div_cancel_right₀ _ hy.ne']
+
+/-- The gap to the formula's peak is a squared deviation from the peak
+ratio, divided by the combined historic count. -/
+theorem neighbourhood_peak_gap {x y : ℝ} (h : 0 < x + y) :
+    (4 - 2 * Real.sqrt 2) * x - neighbourhoodEstimate x y =
+      (x + y - Real.sqrt 2 * x) ^ 2 / (x + y) := by
+  have hs : Real.sqrt (2 : ℝ) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  calc
+    _ = ((x + y) ^ 2 - 2 * Real.sqrt 2 * x * (x + y) + 2 * x ^ 2) / (x + y) := by
+      unfold neighbourhoodEstimate
+      field_simp
+      ring
+    _ = _ := by
+      congr 1
+      nlinarith only [congrArg (fun z : ℝ => z * x ^ 2) hs]
+
+/-- At factor one the peak occurs exactly when the PVV count is
+`(√2 - 1)` times the Leefbaar count, provided the combined count is positive. -/
+theorem neighbourhood_peak {x y : ℝ} (h : 0 < x + y) :
+    neighbourhoodEstimate x y ≤ (4 - 2 * Real.sqrt 2) * x ∧
+    (neighbourhoodEstimate x y = (4 - 2 * Real.sqrt 2) * x ↔
+      y = (Real.sqrt 2 - 1) * x) := by
+  have gap := neighbourhood_peak_gap h
+  constructor
+  · rw [← sub_nonneg, gap]
+    exact div_nonneg (sq_nonneg _) h.le
+  · constructor
+    · intro heq
+      have hz : (x + y - Real.sqrt 2 * x) ^ 2 / (x + y) = 0 := by
+        rw [← gap, heq, sub_self]
+      have hsq := (div_eq_iff h.ne').mp hz
+      have hdiff : x + y - Real.sqrt 2 * x = 0 := by simpa using hsq
+      linarith
+    · intro hy
+      have hz : x + y - Real.sqrt 2 * x = 0 := by rw [hy]; ring
+      rw [hz] at gap
+      simpa using (sub_eq_zero.mp (by simpa using gap)).symm
 
 /-- If 14.4 and 12.4 are rounded to one decimal place, carrying forward the
 difference between 14 and the latter still gives 16 after rounding to the

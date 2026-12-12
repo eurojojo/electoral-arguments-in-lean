@@ -94,6 +94,44 @@ theorem swing_beats_running_total {q reportedBase unreportedBase reportedSwing u
         abs_add_le ((reportedBase - unreportedBase) + (reportedSwing - unreportedSwing)) (-(reportedSwing - unreportedSwing))
   linarith
 
+/-- At a stage with positive unreported vote weight, the geographical correction
+improves on the running total precisely when the historical gap times the
+historical gap plus twice the swing gap is positive. -/
+theorem swing_improvement_iff {q reportedBase unreportedBase reportedSwing unreportedSwing : ℝ}
+    (hq : 0 < q) :
+    |swingForecast q reportedBase unreportedBase reportedSwing -
+        finalShare q reportedBase unreportedBase reportedSwing unreportedSwing| <
+      |runningTotal reportedBase reportedSwing -
+        finalShare q reportedBase unreportedBase reportedSwing unreportedSwing| ↔
+    0 < (reportedBase - unreportedBase) *
+      ((reportedBase - unreportedBase) + 2 * (reportedSwing - unreportedSwing)) := by
+  rw [swing_forecast_error, running_total_error, abs_mul, abs_mul, abs_of_pos hq,
+    mul_lt_mul_left hq, ← sq_lt_sq]
+  constructor <;> intro h <;> nlinarith only [h]
+
+/-- If historical shares map to current shares with a common affine slope,
+a common swing improves the forecast exactly above slope one half, provided
+the two groups have different historical means and votes remain unreported. -/
+theorem swing_improvement_under_affine_fit
+    {q reportedBase unreportedBase reportedSwing unreportedSwing intercept slope : ℝ}
+    (hq : 0 < q) (hGap : reportedBase ≠ unreportedBase)
+    (hReported : reportedSwing = intercept + (slope - 1) * reportedBase)
+    (hUnreported : unreportedSwing = intercept + (slope - 1) * unreportedBase) :
+    |swingForecast q reportedBase unreportedBase reportedSwing -
+        finalShare q reportedBase unreportedBase reportedSwing unreportedSwing| <
+      |runningTotal reportedBase reportedSwing -
+        finalShare q reportedBase unreportedBase reportedSwing unreportedSwing| ↔
+    1 / 2 < slope := by
+  rw [swing_improvement_iff hq, hReported, hUnreported]
+  have factorisation :
+      (reportedBase - unreportedBase) *
+        ((reportedBase - unreportedBase) +
+          2 * ((intercept + (slope - 1) * reportedBase) -
+            (intercept + (slope - 1) * unreportedBase))) =
+      (reportedBase - unreportedBase) ^ 2 * (2 * slope - 1) := by ring
+  rw [factorisation, mul_pos_iff_of_pos_left (sq_pos_of_ne_zero (sub_ne_zero.mpr hGap))]
+  constructor <;> intro h <;> linarith only [h]
+
 /-- A vote-weighted mean lies between the smallest and largest swings. -/
 theorem weighted_swing_in_range {Station : Type*} (stations : Finset Station)
     (weight swing : Station → ℝ) (low high : ℝ)

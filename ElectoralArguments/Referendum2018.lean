@@ -167,4 +167,16 @@ theorem table8_ratio_between_six_and_seven (no2 no0 : Nat)
   dsimp
   omega
 
+/-- With the printed Table 8 rates, at most 1.5 percentage points of selection
+above the reference rate suffices to beat the benchmark of 15 recorded addresses
+per additional no vote. `untreated` is the row 2 count without canvassing. -/
+theorem table8_benchmark_with_bounded_selection (no2 no0 untreated : Nat)
+    (row2 : rounds_to_tenth (100 * no2) 114676 222)
+    (row0 : rounds_to_tenth (100 * no0) 12778218 193)
+    (selectionBound :
+      200 * untreated * 12778218 ≤ 200 * no0 * 114676 + 3 * 114676 * 12778218) :
+    21799 < 15 * (no2 - untreated) := by
+  unfold rounds_to_tenth at row2 row0
+  omega
+
 end ElectoralArguments.Referendum2018
