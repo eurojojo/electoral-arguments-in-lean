@@ -15,6 +15,10 @@ Each check compares Lean's axiom report with the expected dependencies.
 #guard_msgs (whitespace := lax) in
 #print axioms ElectoralArguments.Concentration.h6_concentration
 
+/-- info: 'ElectoralArguments.Concentration.h6_laakso_index' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ElectoralArguments.Concentration.h6_laakso_index
+
 /-- info: 'ElectoralArguments.Dynamics.trajectory_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ElectoralArguments.Dynamics.trajectory_closed_form

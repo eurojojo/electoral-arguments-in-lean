@@ -24,16 +24,24 @@ These are results of the published experiment and simulations. The formal checks
 
 ## Concentration and H6
 
-The Herfindahl–Hirschman index is the sum of squared shares. Using seat shares for the three published allocations, each of 39 seats, gives these values. The effective number is calculated as the reciprocal of the index.
+The Herfindahl–Hirschman index (HH) is the sum of squared shares on the zero-to-one scale. Its reciprocal is the effective number of parties, commonly called the Laakso–Taagepera index. We use **Laakso Index** to credit Markku Laakso's Finnish-language publication in *Politiikka* (1977), which predates the joint publication with Rein Taagepera (1979). [Smits 2021, p. 7 n. 6](https://www.researchgate.net/publication/354023573_Verkiezingen_vergeleken_-_De_uitslagen_van_de_Tweede_Kamerverkiezingen_van_2021_vergeleken_met_eerdere_verkiezingen) · [Smits 2022, eq. 7.15](https://www.researchgate.net/publication/362177287_On_the_History_and_Future_of_the_Theory_of_Social_Cleavages)
 
-| H6 allocation | Party count | Index | Effective number of parties |
+For party shares $s_i$ expressed as proportions,
+
+$$
+\mathrm{Laakso\ Index} = \frac{1}{\mathrm{HH}} = \frac{1}{\sum_i s_i^2}.
+$$
+
+The table uses seat shares for the three published H6 allocations, each of 39 seats. Lean checks both the HH and Laakso Index values as exact fractions.
+
+| H6 allocation | Party count | HH | Laakso Index |
 | --- | ---: | ---: | ---: |
-| Baseline | 10 | 193/1521 ≈ 0.127 | 7.88 |
-| Concentrated at the top | 10 | 233/1521 ≈ 0.153 | 6.53 |
-| Five-party scenario | 5 | 359/1521 ≈ 0.236 | 4.24 |
+| Baseline | 10 | 193/1521 ≈ 0.127 | 1521/193 ≈ 7.88 |
+| Concentrated at the top | 10 | 233/1521 ≈ 0.153 | 1521/233 ≈ 6.53 |
+| Five-party scenario | 5 | 359/1521 ≈ 0.236 | 1521/359 ≈ 4.24 |
 
-The first two scenarios have the same number of parties but differ in concentration. A positive transfer of share from a smaller party to a larger one increases the index. The three simulations provide limited evidence for an additional concentration effect on forecasting. Lean establishes the ordering of the allocations by concentration. The simulated errors supply evidence about forecast performance. [Smits 2026, H6 and figures 11–13](https://www.researchgate.net/publication/408993287_On_the_Neighbourhood_Effect_and_the_Geographical_Origin_of_Votes_as_Predictive_Information) · [Concentration in Lean](../ElectoralArguments/Concentration.lean)
+The first two scenarios have the same number of parties but differ in concentration. A positive transfer of share from a smaller party to a larger one raises HH and lowers the Laakso Index. The three simulations provide limited evidence for an additional concentration effect on forecasting. Lean establishes the ordering of the allocations by concentration. The simulated errors supply evidence about forecast performance. [Smits 2026, H6 and figures 11–13](https://www.researchgate.net/publication/408993287_On_the_Neighbourhood_Effect_and_the_Geographical_Origin_of_Votes_as_Predictive_Information) · [Concentration in Lean](../ElectoralArguments/Concentration.lean)
 
 ## What a revision could clarify
 
-Report the index alongside the three allocations and specify whether a concentration measure uses votes or seats. This makes the fixed-party-count comparison visible. When discussing improvement during the count, distinguish the falling ceiling in the simplified model from the realised errors and their spread across reporting orders. The formal condition for beating the running total requires a swing-gap bound and sufficient historical contrast. Its applicability on a particular election night depends on how well those quantities can be estimated before the remaining stations report.
+Report both indices alongside the three allocations and specify whether a concentration measure uses votes or seats. This makes the fixed-party-count comparison visible. When discussing improvement during the count, distinguish the falling ceiling in the simplified model from the realised errors and their spread across reporting orders. The formal condition for beating the running total requires a swing-gap bound and sufficient historical contrast. Its applicability on a particular election night depends on how well those quantities can be estimated before the remaining stations report.
